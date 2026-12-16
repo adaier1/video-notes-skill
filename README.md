@@ -4,8 +4,25 @@
 
 给一个视频链接：先用 yt-dlp 探测——有字幕就直接下载转成带 `[mm:ss]` 的纯文本，跳过转录；没有字幕就拉取最佳音频、用隔离的 Whisper 环境转录，再按章节整理。**不改动全局 Python 环境。**
 
+## 一键安装（复制这段发给你的 agent）
+
+把下面这段直接复制发给你的 agent，它会照着 `INSTALL.md` 完成下载、复制与校验：
+
+```text
+请按这个说明，为我安装 video-notes-skill 技能：
+https://raw.githubusercontent.com/adaier1/video-notes-skill/main/INSTALL.md
+```
+
+Copy the prompt below and send it to your Agent to perform automated installation:
+
+```text
+Please install the video-notes-skill skill following this guide:
+https://raw.githubusercontent.com/adaier1/video-notes-skill/main/INSTALL.md
+```
+
 ## 包含什么
 
+- `INSTALL.md` — 给 agent 看的安装说明（确定技能目录 → 下载 → 校验 → 环境预检 → 按需 bootstrap）
 - `SKILL.md` — 完整工作流（环境预检 → 统一获取 → 字幕判定/转录 → 整理 → 清理临时文件 → 可选入库 → 历史文档巡检）
 - `scripts/check_env.py` — 开工前只读预检（脚本/yt-dlp/torch 与计算后端/ASR 环境/ffmpeg）
 - `scripts/video_fetch.py` — 多平台统一入口：yt-dlp 拿元数据 + 字幕优先 + 音频兜底
