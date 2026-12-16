@@ -1,0 +1,24 @@
+# ASR 环境与模型（首次安装时由 bootstrap_asr.py 重新下载，不入库）
+.asr_env/
+*.pt
+*.safetensors
+*.onnx
+*.bin
+
+# Python 虚拟环境与缓存
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 音频中间产物（转录时的临时文件）
+*.m4s
+*.wav
+*.mp3
+.audio*
+
+# 转录输出产物
+transcript.txt
+segments.json
